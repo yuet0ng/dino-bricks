@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta name="dino-build" content="d0f4ce9280e3">
+<meta name="dino-build" content="0a6013caa54e">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dino Quest 恐龙大冒险</title>
@@ -14,8 +14,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-CtxaKs2C.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Zgdp6qDc.css">
+  <script type="module" crossorigin src="./assets/index-DFSKDCOV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-vuvtP3Z3.css">
 </head>
 <body>
 <div class="theme-scenery" id="themeScenery" aria-hidden="true"></div>
@@ -73,7 +73,10 @@
       </aside>
       <div class="home">
         <aside class="tower-card" aria-label="我的恐龙和宝贝">
-          <div class="home-pet"><button class="me" type="button" data-game="dino" aria-label="我的恐龙"><span class="me-art" id="homeAvatar"></span></button><p class="pet-name" id="homeName"></p></div>
+          <div class="home-pet">
+            <button class="me" type="button" data-game="dino" aria-label="我的恐龙"><span class="me-art" id="homeAvatar"></span></button><p class="pet-name" id="homeName"></p>
+            <button class="home-gift" id="homeGift" type="button" aria-label="拆礼物" aria-describedby="homeGiftCount" hidden><span class="emoji" aria-hidden="true">🎁</span><span id="homeGiftCount" class="home-gift-count"></span></button>
+          </div>
           <div class="lvlrow" aria-label="等级"><span class="lvl" id="homeLevel">Lv 1</span><span class="lvlbar"><em id="homeLevelBar"></em></span></div>
           <div class="purse"><span class="total" aria-label="星星"><span class="emoji">⭐</span><b id="walletStars">0</b></span><span class="total" aria-label="钻石"><span class="emoji">💎</span><b id="walletGems">0</b></span></div>
           <button class="goal" type="button" id="homeGoal" data-game="dino" hidden></button>
@@ -119,8 +122,8 @@
           </button>
           <button class="game" type="button" data-game="words" style="--c:var(--purple)">
             <span class="studs"><i></i><i></i><i></i></span>
-            <span class="pic emoji">📖</span>
-            <span class="txt"><span class="h">My Words</span><span class="zh" id="wordsZh">单词本和小知识</span></span>
+            <span class="pic emoji">🏆</span>
+            <span class="txt"><span class="h">My Collections</span><span class="zh" id="wordsZh">单词 · 宝物 · 勋章</span></span>
           </button>
         </div>
       </div>
@@ -168,8 +171,16 @@
       <div id="medalCollection"></div>
     </section>
 
-    <section id="scr-words" class="screen" hidden>
-      <div id="wordsBook"></div>
+    <section id="scr-words" class="screen" aria-labelledby="collectionTitle" hidden>
+      <div class="collection-head">
+        <h2 class="title small" id="collectionTitle">My Collections</h2>
+        <div id="collectionTabs" class="modes" role="tablist" aria-label="我的收藏">
+          <button id="collectionWordsTab" class="mode" type="button" role="tab" data-collection-tab="words" aria-controls="wordsBook" aria-selected="true"><span class="emoji">📖</span>单词</button>
+          <button id="collectionWallTab" class="mode" type="button" role="tab" data-collection-tab="wall" aria-controls="collectionWall" aria-selected="false"><span class="emoji">🏆</span>展示墙</button>
+        </div>
+      </div>
+      <div id="wordsBook" role="tabpanel" aria-labelledby="collectionWordsTab"></div>
+      <div id="collectionWall" class="collection-wall" role="tabpanel" aria-labelledby="collectionWallTab" hidden></div>
     </section>
 
     <section id="scr-done" class="screen center" hidden>
@@ -209,6 +220,7 @@
       <div class="starrow stamping" id="resultStars"></div>
     </div>
     <div class="result-ribbon" id="resultRibbon" hidden>满分！</div>
+    <p class="result-combo" id="resultCombo" hidden></p>
     <p id="resultNote"></p>
     <div class="btnrow" id="resultBtns"></div>
   </div>
@@ -223,6 +235,24 @@
     <button class="btn go" id="chestOk" type="button" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>收下</span>
     </button>
+  </div>
+</div>
+
+<div class="overlay" id="giftOverlay" hidden>
+  <div class="dialog gift-dialog" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+    <button id="giftClose" class="gift-close" type="button" aria-label="等会儿再拆">×</button>
+    <h2 id="giftTitle"></h2>
+    <div id="giftStage" class="gift-stage">
+      <span class="sun gift-sun" aria-hidden="true"></span>
+      <button id="giftArt" class="gift-art" type="button" aria-label="拆礼物"></button>
+      <span id="giftPrize" class="gift-prize" role="status" hidden></span>
+      <span id="giftLeft" class="gift-left" aria-hidden="true" hidden></span>
+    </div>
+    <div id="giftDots" class="gift-dots" aria-hidden="true"></div>
+    <p id="giftNote" class="gift-note" role="status"></p>
+    <div class="gift-actions">
+      <button id="giftOk" class="btn go" type="button" hidden><span>收下</span></button>
+    </div>
   </div>
 </div>
 

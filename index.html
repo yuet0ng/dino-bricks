@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta name="dino-build" content="811167df35ef">
+<meta name="dino-build" content="40c1092020b3">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dino Quest 恐龙大冒险</title>
@@ -14,8 +14,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-CXiHviZs.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BbOU-hIE.css">
+  <script type="module" crossorigin src="./assets/index-YGhUbUUM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BOY9NX8D.css">
 </head>
 <body>
 <div class="theme-scenery" id="themeScenery" aria-hidden="true"></div>
@@ -67,10 +67,20 @@
     </section>
 
     <section id="scr-home" class="screen" hidden>
-      <aside class="update-notice" data-update-notice hidden aria-label="游戏更新">
-        <p data-update-text role="status"></p>
-        <span class="update-go"><button class="sbtn" type="button" data-update-game>↻ 更新游戏</button><span class="update-point emoji" aria-hidden="true">👉</span></span>
-      </aside>
+      <div class="home-top">
+        <div class="home-gifts" id="homeGifts" role="group" hidden></div>
+        <aside class="update-notice home-update" data-update-notice data-update-compact hidden aria-label="游戏更新">
+          <button class="home-update-btn" type="button" data-update-game>
+            <span class="hu-shine" aria-hidden="true"></span>
+            <span class="hu-dino me-art" aria-hidden="true"></span>
+            <svg class="hu-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#5B9BEA" stroke="#1F2A4D" stroke-width="3.5"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 30A12 12 0 0 1 41 23M43 15V24H34"/><path d="M44 34A12 12 0 0 1 23 41M21 49V40H30"/></g></svg>
+            <span class="hu-label" data-update-label>更新游戏</span>
+            <svg class="hu-spark s1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 24 16 37 20 24 24 20 37 16 24 3 20 16 16Z" fill="#FFF3A6" stroke="#1F2A4D" stroke-width="2.5" stroke-linejoin="round"/></svg>
+            <svg class="hu-spark s2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 24 16 37 20 24 24 20 37 16 24 3 20 16 16Z" fill="#FFF3A6" stroke="#1F2A4D" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </button>
+          <p data-update-text role="status" hidden></p>
+        </aside>
+      </div>
       <div class="home">
         <aside class="tower-card" aria-label="我的恐龙和宝贝">
           <div class="home-pet">
@@ -79,7 +89,6 @@
               <span class="pet-props" id="petProps" aria-hidden="true"></span>
             </button>
             <p class="pet-name" id="homeName"></p>
-            <button class="home-gift" id="homeGift" type="button" aria-label="拆礼物" aria-describedby="homeGiftCount" hidden><span class="emoji" aria-hidden="true">🎁</span><span id="homeGiftCount" class="home-gift-count"></span></button>
           </div>
           <div class="lvlrow" aria-label="等级"><span class="lvl" id="homeLevel">Lv 1</span><span class="lvlbar"><em id="homeLevelBar"></em></span></div>
           <div class="purse"><button class="goal" type="button" id="homeGoal" data-game="dino" hidden></button><span class="total" aria-label="星星"><span class="emoji">⭐</span><b id="walletStars">0</b></span><span class="total" aria-label="钻石"><span class="emoji">💎</span><b id="walletGems">0</b></span></div>
@@ -164,14 +173,126 @@
 
     <section id="scr-album" class="screen" hidden>
       <div class="modes" role="tablist" aria-label="装扮和收藏"><button class="mode" type="button" role="tab" data-mode="dino" aria-selected="false"><span class="emoji">👕</span>装扮</button><button class="mode" type="button" role="tab" data-mode="album" aria-selected="true"><span class="emoji">💎</span>宝物</button><button class="mode" type="button" role="tab" data-mode="medals" aria-selected="false"><span class="emoji">🎖️</span>勋章</button></div>
-      <div class="album-head"><h2 class="title small">My Stickers</h2><p class="sub" id="albumCount"></p><span class="total" aria-label="钻石"><span class="emoji">💎</span><b id="albumGems">0</b></span></div>
-      <div id="album"></div>
+      <div class="magic-layout">
+        <aside class="magic-panel" aria-label="恐龙魔法舞台">
+          <div class="magic-stage" id="magicStage">
+            <div class="magic-sky" aria-hidden="true"></div>
+            <div class="magic-aura" aria-hidden="true"></div>
+            <div class="magic-ring" aria-hidden="true"></div>
+            <div class="magic-floor" aria-hidden="true"></div>
+            <div class="magic-deco" id="magicDeco" aria-hidden="true"></div>
+            <button class="magic-prop magic-rare" id="magicRare" type="button" hidden></button>
+            <div class="magic-stickers" id="magicStickers">
+              <button class="magic-prop magic-sticker" type="button" data-stage-slot="0" hidden></button>
+              <button class="magic-prop magic-sticker" type="button" data-stage-slot="1" hidden></button>
+              <button class="magic-prop magic-sticker" type="button" data-stage-slot="2" hidden></button>
+            </div>
+            <button class="magic-dino" id="magicDino" type="button" aria-label="点点恐龙变魔法">
+              <span class="magic-dino-react" id="magicDinoReact"><span class="me-art" id="magicAvatar"></span></span>
+            </button>
+            <div class="magic-particles" id="magicParticles" aria-hidden="true"></div>
+          </div>
+          <div class="magic-actions">
+            <button class="magic-btn" id="magicRandom" type="button" aria-label="随机搭配并表演"><span class="emoji" aria-hidden="true">🎲</span><span>随机</span></button>
+            <button class="magic-btn ghost" id="magicClear" type="button" aria-label="清空舞台"><span class="emoji" aria-hidden="true">🧹</span><span>清空</span></button>
+          </div>
+        </aside>
+        <div class="magic-list" id="magicList">
+          <div class="album-head"><h2 class="title small">My Stickers</h2><p class="sub" id="albumCount"></p><span class="total" aria-label="钻石"><span class="emoji">💎</span><b id="albumGems">0</b></span></div>
+          <div id="album"></div>
+        </div>
+      </div>
     </section>
 
     <section id="scr-medals" class="screen" hidden>
       <div class="modes" role="tablist" aria-label="装扮和收藏"><button class="mode" type="button" role="tab" data-mode="dino" aria-selected="false"><span class="emoji">👕</span>装扮</button><button class="mode" type="button" role="tab" data-mode="album" aria-selected="false"><span class="emoji">💎</span>宝物</button><button class="mode" type="button" role="tab" data-mode="medals" aria-selected="true"><span class="emoji">🎖️</span>勋章</button></div>
-      <div class="medal-heading"><h1>我的勋章</h1><span id="medalCount" aria-label="已兑换勋章数"></span></div>
-      <div id="medalCollection"></div>
+      <div class="medal-layout">
+        <aside class="medal-panel" aria-label="勋章领奖台">
+          <div class="medal-stage" id="medalStage" data-family="words" data-state="locked">
+            <div class="medal-wash c" aria-hidden="true"></div>
+            <div class="medal-wash l" aria-hidden="true"></div>
+            <div class="medal-wash r" aria-hidden="true"></div>
+            <div class="medal-spot left" aria-hidden="true"></div>
+            <div class="medal-spot right" aria-hidden="true"></div>
+            <div class="medal-sky" aria-hidden="true"></div>
+            <div class="medal-fx" id="medalFx" aria-hidden="true"></div>
+            <div class="medal-sparkles" id="medalSparkles" aria-hidden="true">
+              <span class="medal-spark s1">✦</span>
+              <span class="medal-spark s2">✦</span>
+              <span class="medal-spark s3">✦</span>
+              <span class="medal-clink-star c1">✦</span>
+              <span class="medal-clink-star c2">✦</span>
+            </div>
+            <div class="medal-rack" id="medalRack" data-count="1"></div>
+            <div class="medal-clappers" id="medalClappers" aria-hidden="true">
+              <span class="medal-clapper left emoji">👏</span>
+              <span class="medal-clapper right emoji">👏</span>
+            </div>
+            <button class="medal-dino" id="medalDino" type="button" aria-label="点一点小恐龙庆祝" disabled>
+              <span class="me-art" id="medalAvatar"></span>
+              <span class="medal-props" id="medalProps" aria-hidden="true"></span>
+            </button>
+            <div class="medal-podium" aria-hidden="true">
+              <svg viewBox="0 0 260 88" focusable="false">
+                <defs>
+                  <linearGradient id="mp-drum" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0%" stop-color="#BA8222"/>
+                    <stop offset="16%" stop-color="#E6B951"/>
+                    <stop offset="40%" stop-color="#FFF1BC"/>
+                    <stop offset="64%" stop-color="#E4B349"/>
+                    <stop offset="86%" stop-color="#CC932C"/>
+                    <stop offset="100%" stop-color="#B0791C"/>
+                  </linearGradient>
+                  <linearGradient id="mp-rim" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0%" stop-color="#D7A43B"/>
+                    <stop offset="32%" stop-color="#F8DC88"/>
+                    <stop offset="52%" stop-color="#FFF9DC"/>
+                    <stop offset="76%" stop-color="#E9BE5B"/>
+                    <stop offset="100%" stop-color="#CC9630"/>
+                  </linearGradient>
+                  <radialGradient id="mp-top" cx="50%" cy="40%" r="58%">
+                    <stop offset="0%" stop-color="#FFFEFC"/>
+                    <stop offset="58%" stop-color="#FFF8EB"/>
+                    <stop offset="100%" stop-color="#EEDEC0"/>
+                  </radialGradient>
+                  <linearGradient id="mp-star" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#FFF7BE"/>
+                    <stop offset="52%" stop-color="#F7C740"/>
+                    <stop offset="100%" stop-color="#D18A18"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="130" cy="76" rx="118" ry="10.5" fill="rgba(31,42,77,.13)"/>
+                <ellipse cx="130" cy="72" rx="108" ry="7.5" fill="rgba(31,42,77,.14)"/>
+                <path d="M18 26 L18 56 A112 21 0 0 0 242 56 L242 26 Z" fill="url(#mp-drum)" stroke="#1F2A4D" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M20 51 A110 20 0 0 0 240 51" fill="none" stroke="rgba(130,78,12,.34)" stroke-width="3"/>
+                <path d="M21 44 A109 20 0 0 0 239 44" fill="none" stroke="rgba(255,249,220,.6)" stroke-width="2.2"/>
+                <ellipse cx="130" cy="26" rx="112" ry="21" fill="url(#mp-rim)" stroke="#1F2A4D" stroke-width="3"/>
+                <ellipse cx="130" cy="25.5" rx="103" ry="17.5" fill="none" stroke="#FFFBE4" stroke-width="2.2"/>
+                <ellipse cx="130" cy="25.5" rx="96" ry="14.5" fill="url(#mp-top)" stroke="#E1B75E" stroke-width="1.4"/>
+                <path d="M52 21 A86 11 0 0 1 208 21" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".9" stroke-linecap="round"/>
+                <ellipse cx="130" cy="28" rx="46" ry="6.2" fill="rgba(148,112,48,.16)"/>
+                <polygon points="130,45 133.4,51.8 140.9,52.9 135.5,58.2 136.8,65.6 130,62.1 123.2,65.6 124.5,58.2 119.1,52.9 126.6,51.8" fill="rgba(116,66,10,.42)" transform="translate(0,2.2)"/>
+                <polygon points="130,44 133.4,50.8 140.9,51.9 135.5,57.2 136.8,64.6 130,61.1 123.2,64.6 124.5,57.2 119.1,51.9 126.6,50.8" fill="url(#mp-star)" stroke="#1F2A4D" stroke-width="2.2" stroke-linejoin="round"/>
+                <polygon points="130,46.8 131.9,50.8 136.2,51.4 133.1,54.4 130,52.8 126.9,54.4 123.8,51.4 128.1,50.8" fill="#FFFDF0" opacity=".68"/>
+              </svg>
+            </div>
+            <p class="medal-toast" id="medalToast" role="status" aria-live="polite" hidden></p>
+          </div>
+          <div class="medal-info" id="medalInfo">
+            <h2 class="medal-name" id="medalName"></h2>
+            <p class="medal-req" id="medalReq"></p>
+            <div class="medal-progress-wrap" id="medalProgressWrap">
+              <div class="medal-progress" id="medalProgressBar" role="progressbar" aria-valuemin="0"><i id="medalProgressFill"></i></div>
+              <p class="medal-progress-text" id="medalProgressText"></p>
+            </div>
+            <div class="medal-actions" id="medalActions"></div>
+          </div>
+        </aside>
+        <div class="medal-list" id="medalList">
+          <div class="medal-heading"><h1>我的勋章</h1><div class="medal-heading-meta"><span class="medal-picked-bar" id="medalPickedBar" hidden></span><span class="medal-total" id="medalCount" aria-label="已兑换勋章数"></span></div></div>
+          <div id="medalCollection"></div>
+        </div>
+      </div>
     </section>
 
     <section id="scr-words" class="screen" aria-labelledby="collectionTitle" hidden>
